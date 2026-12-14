@@ -22,23 +22,17 @@ path from nothing to a saved-and-cleaned secret.
 
 ## Family
 
-This kit is a member of the AI Engineering Control Plane (AI ECP)
-family: independent, single-purpose repos. Siblings:
+This tool ships from the **secure-agent-access** family: independent,
+single-purpose packages for agent credential access. Siblings:
 
-- [ecp-toolkit](https://github.com/kylebrodeur/ecp-toolkit) (the `ecp`
-  control-plane CLI).
-- [repo-guards](https://github.com/kylebrodeur/repo-guards) (the `guv`
-  repo-discipline gates).
-- [actions-runner](https://github.com/kylebrodeur/actions-runner) (the
-  `arun` local agent-pipeline runner).
-- [agent-workspace-kit](https://github.com/kylebrodeur/agent-workspace-kit)
-  (the manifest-driven role launcher for multi-agent teams).
-- [docs-policy-kit](https://github.com/kylebrodeur/docs-policy-kit) (the
-  `docpol` documentation policy engine).
-- [op-safe](https://github.com/kylebrodeur/op-safe) (the `op://` secrets
-  reference resolution).
-- [anti-slop-kit](https://github.com/kylebrodeur/anti-slop-kit) (the
-  vendored neutral lint policy).
+- the 1Password install + sharing package (`install-op.sh`, `op-read`,
+  `op-copies.sh`): `github.com/kylebrodeur/op-agent-access` - `op-read`
+  is the one tool that streams a secret value; this tool never does.
+- `access/`: the folder-scoped GCP agent identities engine + the `agsec`
+  CLI (released from the family directory).
+
+`agent-access-toolkit` (`agsec`) is the family's CLI: init, setup,
+doctor, and scope management for folder-scoped GCP agent identities.
 
 ## Install
 
@@ -54,18 +48,11 @@ sign-in when needed.
 
 ## In the family
 
-op-safe is the secrets kit of the AI Engineering Control Plane (AI ECP)
-family, catalogued in the family catalog (in the private
-control-plane repo) alongside its siblings:
-[repo-guards](https://github.com/kylebrodeur/repo-guards) (governance),
-[actions-runner](https://github.com/kylebrodeur/actions-runner) (agent
-pipelines),
-[agent-workspace-kit](https://github.com/kylebrodeur/agent-workspace-kit)
-(agent teams),
-[docs-policy-kit](https://github.com/kylebrodeur/docs-policy-kit) (docs and
-publication), and
-[ecp-toolkit](https://github.com/kylebrodeur/ecp-toolkit) (the control
-plane). [llms.txt](llms.txt) is the map of this repo's docs for agents.
+op-safe is the pointer-only secrets tool of the **secure-agent-access**
+family (see "Family" above); it is also vendored by consumers who only
+need `op://` resolution, through its own repo:
+`github.com/kylebrodeur/op-safe`. [llms.txt](llms.txt) is the map of
+this repo's docs for agents.
 
 Run the tests with `tests/run-tests.sh` (check date: 2026-10-22, 29
 passing).

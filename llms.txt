@@ -20,13 +20,12 @@
 - tests/: the bats suite (`tests/op-access.bats`) over the mock shim in
   `tests/mock/`, run by `tests/run-tests.sh`.
 
-## The family (AI ECP)
+## The family (secure-agent-access)
 
-- the family catalog (the map home; in the private control-plane repo).
-- repo-guards: governance kit (gates, hooks, CI shape).
-- actions-runner: agent pipeline kit (stages, gates, worklog).
-- agent-workspace-kit: agent-team launcher.
-- docs-policy-kit: docs and publication engine.
-- ecp-toolkit: the control plane CLI (PLANNED).
+- 1password/: install (`install-op.sh`), value-streaming reader
+  (`op-read`), multi-vault sharing (`op-copies.sh`). op-read is the one
+  tool that streams a secret value; op-safe never prints one.
+- access/: folder-scoped GCP agent identities engine + the `agsec` CLI.
+- Released repos: op-safe, agent-access-toolkit, op-agent-access.
 
-Verified 2026-10-22.
+Verified 2026-12-13.
